@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fenjan Café · Order by DM</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;600;800&family=Fraunces:wght@700&display=swap">
+<style>
+:root{--bg:#15110f;--panel:#1e1916;--panel2:#26201c;--line:#352d28;--tx:#f3ece6;--mut:#a39888;--rose:#e0306b;--teal:#2bb5a8;--blue:#1b7cf3;--tg:#2a9fd8;--amber:#e8a93a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.45 Mulish,system-ui,sans-serif}
+h1,h2{font-family:Fraunces,Georgia,serif;margin:0}
+header{max-width:1240px;margin:0 auto;padding:28px 20px 8px}
+header h1{font-size:34px}header p{color:var(--mut);margin:6px 0 0;max-width:640px}
+main{max-width:1240px;margin:0 auto;padding:16px 20px 60px;display:grid;gap:16px}
+.row3{display:grid;grid-template-columns:1.05fr 1fr 1fr;gap:16px}
+.row2{display:grid;grid-template-columns:1.6fr 1fr;gap:16px}
+@media(max-width:900px){.row3,.row2{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.card>h2{font:800 14px Mulish;padding:12px 14px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.badge{font-size:11px;font-weight:600;color:var(--mut);background:var(--panel2);padding:2px 9px;border-radius:99px}
+.badge.ok{color:#5fd8a0}
+/* phone */
+.phone{height:520px}
+.phead{background:var(--blue);padding:12px 14px;display:flex;justify-content:space-between;align-items:center;transition:background .2s}
+.phead.ig{background:linear-gradient(90deg,#8a3ab9,#e0306b)}
+.phead b{display:block;font-size:15px}.phead small{opacity:.85}
+.seg{display:flex;background:rgba(255,255,255,.2);border-radius:99px;padding:3px}
+.seg button{border:0;background:none;color:#fff;font:600 12px Mulish;padding:5px 11px;border-radius:99px;cursor:pointer}
+.seg button.on{background:#fff;color:#222}
+#chat{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:7px;background:#17120f}
+.b{max-width:85%;padding:8px 11px;border-radius:14px;white-space:pre-wrap;word-break:break-word}
+.b.bot{background:var(--panel2);align-self:flex-start;border-bottom-left-radius:4px}
+.b.me{background:var(--rose);align-self:flex-end;border-bottom-right-radius:4px}
+.b.typing{opacity:.6}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:8px 10px 2px;background:var(--panel)}
+.chips button{flex:none;border:1px solid var(--line);background:var(--bg);color:var(--tx);border-radius:99px;padding:5px 11px;font:600 12px Mulish;cursor:pointer}
+.chips button:hover{border-color:var(--rose)}
+.send{display:flex;gap:8px;padding:10px;background:var(--panel)}
+.send input{flex:1;background:var(--bg);border:1px solid var(--line);border-radius:10px;color:var(--tx);padding:10px;font:inherit}
+.send button,.run{border:0;border-radius:10px;background:var(--rose);color:#fff;font:800 13px Mulish;padding:0 18px;cursor:pointer}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+/* log */
+#log{flex:1;height:470px;overflow-y:auto;padding:12px 14px;margin:0;list-style:none}
+#log li{display:flex;gap:9px;padding:3px 0;font-size:12.5px;animation:in .2s}
+#log i{flex:none;width:8px;height:8px;border-radius:50%;margin-top:6px;background:var(--mut)}
+#log em{font-style:normal;color:var(--mut)}
+@keyframes in{from{opacity:0;transform:translateX(-4px)}}
+.empty{color:var(--mut);text-align:center;padding:30px 16px;font-size:13px}
+#tg{height:470px;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:9px;background:#14202a}
+.tg{background:#1d2e3c;border-radius:10px;padding:9px 11px;border:1px solid #2b4357}
+.tg b{color:var(--tg);font-size:12px}.tg div{white-space:pre-wrap}
+.tg .btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tg button{background:#2a4358;color:#dff1fb;border:0;border-radius:6px;padding:6px 10px;font:600 12px Mulish;cursor:pointer}
+.tg button:hover:not(:disabled){background:#35566f}
+.tg .st{margin-top:6px;font-size:12px;color:var(--amber)}
+/* sheet */
+.tabs{display:flex;gap:6px;padding:10px 14px 0;flex-wrap:wrap}
+.tabs button{border:1px solid var(--line);background:var(--bg);color:var(--tx);border-radius:7px;padding:5px 11px;font:600 12px Mulish;cursor:pointer}
+.tabs button.on{background:var(--teal);border-color:var(--teal);color:#06211e}
+.tw{overflow:auto;max-height:260px;margin:10px 14px 14px;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:12px;white-space:nowrap}
+th,td{text-align:left;padding:6px 10px;border-bottom:1px solid var(--line)}
+th{position:sticky;top:0;background:var(--panel2);color:var(--mut);font-weight:600}
+td.new{animation:flash 1.4s}
+@keyframes flash{from{background:rgba(43,181,168,.45)}}
+/* fb */
+#fb{padding:14px;display:flex;flex-direction:column;gap:10px;flex:1}
+.post{background:var(--panel2);border-radius:10px;padding:10px 12px;animation:in .3s}
+.post small{color:var(--mut)}
+.run{background:var(--teal);color:#06211e;padding:12px;width:100%}
+.mini{background:none;border:1px solid var(--line);color:var(--mut);border-radius:6px;font:600 11px Mulish;padding:3px 8px;cursor:pointer}
+footer{max-width:1240px;margin:0 auto;padding:0 20px 40px;color:var(--mut);font-size:12.5px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<header>
+<h1>Fenjan Café</h1>
+<p>Order coffee by DM. Type in Arabic, English or Franco and watch the n8n run, the kitchen alert and the Google Sheet update live.</p>
+</header>
+<main>
+<section class="row3">
+  <div class="card phone">
+    <div class="phead" id="phead"><div><b>Fenjan Café</b><small id="psub">Messenger · replies instantly</small></div>
+      <div class="seg"><button class="on" data-ch="Messenger">Messenger</button><button data-ch="Instagram">Instagram</button></div></div>
+    <div id="chat" aria-live="polite"></div>
+    <div class="chips" id="chips"></div>
+    <form class="send" id="form"><input id="inp" placeholder="Message Fenjan…" autocomplete="off" aria-label="Message"><button id="sendBtn">Send</button></form>
+  </div>
+  <div class="card"><h2>n8n execution log <span class="badge" id="runst">idle</span></h2>
+    <ul id="log"><li class="empty" style="display:block">Send a message to see each node run.</li></ul>
+    <div style="padding:8px 14px;border-top:1px solid var(--line)"><button class="mini" id="errBtn">Simulate an error</button></div></div>
+  <div class="card"><h2>Fenjan Kitchen · Telegram <span class="badge">staff</span></h2>
+    <div id="tg"><div class="empty">New orders and “call a human” alerts arrive here. The status buttons stand in for the kitchen update form.</div></div></div>
+</section>
+<section class="row2">
+  <div class="card"><h2>Google Sheet · Fenjan Café · Orders by DM</h2>
+    <div class="tabs" id="tabs"></div><div class="tw" id="sheet"></div></div>
+  <div class="card"><h2>Fenjan Café · Facebook Page <span class="badge">page posts</span></h2>
+    <div id="fb"><div class="empty" id="fbEmpty">No posts yet today. The daily special goes out at 9:00.</div>
+      <button class="run" id="special">Run the 9:00 daily special</button>
+      <small style="color:var(--mut)">Picks today’s unposted text from the Specials tab and posts it to the page.</small></div></div>
+</section>
+</main>
+<footer>Demo only. Prices, totals and rules are computed by code from the Menu sheet, the same way Decide Reply works in the n8n workflow.</footer>
+
+<script>
+const $=s=>document.querySelector(s);
+const FEE=25,OPEN=8,CLOSE=24,MAXQ=20,FORCE_OPEN=true;
+const AD='٠١٢٣٤٥٦٧٨٩';
+const norm=s=>String(s).toLowerCase().replace(/[٠-٩]/g,d=>AD.indexOf(d)).replace(/[أإآ]/g,'ا');
+/* id, en, ar, category, price, keywords */
+const MENU=[
+['D01','Turkish Coffee','قهوة تركي','Hot drinks',45,['turkish','ahwa','تركي','قهوة','mazboot']],
+['D02','Espresso','اسبريسو','Hot drinks',55,['espresso','اسبرسو','اسبريسو']],
+['D03','Cappuccino','كابتشينو','Hot drinks',75,['cappuccino','capp','كابتشينو']],
+['C01','Iced Caramel Latte','آيس كراميل لاتيه','Cold drinks',105,['iced','caramel','ايس','كراميل']],
+['D04','Spanish Latte','سبانش لاتيه','Hot drinks',95,['spanish','سبانش','latte','لاتيه']],
+['D05','Mint Tea','شاي بالنعناع','Hot drinks',35,['tea','shai','شاي','نعناع']],
+['C02','Karkade (Hibiscus)','كركديه','Cold drinks',40,['karkade','hibiscus','كركديه']],
+['C03','Fresh Mango Juice','عصير مانجو','Cold drinks',80,['mango','juice','مانجو','عصير']],
+['B01','Cheese Croissant','كرواسون جبنة','Bakery',65,['croissant','كرواسون']],
+['B02','Zaatar Manousheh','مناقيش زعتر','Bakery',55,['zaatar','manousheh','زعتر','مناقيش']],
+['B03','Feteer Meshaltet','فطير مشلتت','Bakery',90,['feteer','فطير','مشلتت']],
+['S01','Konafa Cup','كنافة كب','Sweets',85,['konafa','kunafa','كنافة']],
+['S02','Basbousa','بسبوسة','Sweets',50,['basbousa','بسبوسة']],
+['S03','Chocolate Cookie','كوكي شوكولاتة','Sweets',40,['cookie','كوكي']]
+].map(a=>({id:a[0],en:a[1],ar:a[2],cat:a[3],price:a[4],kw:a[5].map(norm),on:true}));
+const byId=Object.fromEntries(MENU.map(m=>[m.id,m]));
+const CID={Messenger:'psid-7781',Instagram:'igsid-4412'};
+const pad=n=>String(n).padStart(2,'0');
+const stamp=(d=new Date())=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+const day=o=>{const d=new Date();d.setDate(d.getDate()+o);return stamp(d).slice(0,10)};
+const TEXTS=['☕ Good morning! Turkish coffee + zaatar manousheh for 90 EGP today. DM us "menu" to order.',
+'🧊 Iced Caramel Latte is calling. Order by DM and we will ping you when it is ready.',
+'🥐 Fresh cheese croissants just out of the oven. DM "2 croissant".',
+'🍮 Sweet Thursday: konafa cup + Spanish latte. DM us!',
+'🌺 Iced karkade for 40 EGP. Order fully by DM, no calls, no waiting.',
+'☕ Fenjan answers DMs any time. Order in Arabic, English or Franco.',
+'🛵 Delivery to your door for 25 EGP. Send your order and address in one message.'];
+const S={ch:'Messenger',chats:{Messenger:[],Instagram:[]},carts:{},orders:[],errors:[],
+ specials:TEXTS.map((t,i)=>({date:day(i),text:t,posted:'no',post_id:''})),tab:'Orders',busy:false};
+const cartOf=id=>S.carts[id]||(S.carts[id]={items:[],ful:'',addr:'',status:'closed'});
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+
+/* ---------- reading the message (stands in for Gemini) ---------- */
+function readOrder(raw){
+  let t=' '+norm(raw)+' ';const items=[];
+  for(const m of MENU){
+    const hit=m.kw.find(k=>t.includes(k));if(!hit)continue;
+    const i=t.indexOf(hit),before=t.slice(Math.max(0,i-16),i);
+    const q=before.match(/(\d+)\s*(?:x|×)?\s*(?:[a-z\u0600-\u06ff]{0,9}\s*)?$/);
+    items.push({id:m.id,qty:q?+q[1]:1});
+    m.kw.forEach(k=>{t=t.split(k).join(' '.repeat(k.length))});
+    if(m.id==='C01')t=t.replace(/latte|لاتيه/g,'  ');
+  }
+  const n=norm(raw).trim(),has=r=>r.test(n);
+  let intent='question';
+  if(has(/cold|complain|someone|person|human|manager|مشكل|شكو|بارد|موظف/))intent='human';
+  else if(has(/cancel|الغاء|الغي/))intent='cancel';
+  else if(has(/^(confirm|yes|ok|okay|ta2keed|ta2eed|تاكيد|اكد|ايوه|تمام)(\s|$|!)/))intent='confirm';
+  else if(items.length)intent=has(/remove|delete|شيل|احذف|بدون/)?'remove':'order';
+  else if(has(/delivery|deliver|tawseel|توصيل|pickup|pick up|استلام|takeaway/))intent='details';
+  else if(has(/(^|\s)(hi|hello|hey|menu|prices)(\s|$)|منيو|اهلا|مرحبا|السلام|هاي/))intent=has(/menu|منيو|prices/)?'menu':'greeting';
+  return{intent,items,ful:has(/delivery|deliver|tawseel|توصيل/)?'delivery':has(/pickup|pick up|takeaway|استلام/)?'pickup':'',
+    lang:/[\u0600-\u06ff]/.test(raw)||has(/3ayez|3ayz|tawseel|ta2keed/)?'ar':'en',notFound:has(/do you have|have you|عندكم|عندك|فيه/)};
+}
+
+/* ---------- Decide Reply: all prices and rules live here ---------- */
+function decide(raw,ai,ch){
+  const cid=CID[ch],c=cartOf(cid),ar=ai.lang==='ar',t=(e,a)=>ar?a:e,E=t('EGP','ج.م');
+  const nm=l=>ar?l.ar:l.en,sub=()=>c.items.reduce((s,l)=>s+l.qty*l.price,0),fee=()=>c.ful==='delivery'?FEE:0;
+  const cartText=()=>c.items.map(l=>`${l.qty} × ${nm(l)} — ${l.qty*l.price} ${E}`).join('\n')+(fee()?`\n${t('Delivery','التوصيل')} — ${fee()} ${E}`:'')+`\n${t('Total','الإجمالي')}: ${sub()+fee()} ${E}`;
+  const menuText=()=>{const g={};MENU.filter(m=>m.on).forEach(m=>(g[m.cat]=g[m.cat]||[]).push(`${m.id} · ${ar?m.ar:m.en} — ${m.price}`));
+    return t('☕ Fenjan menu (EGP)','☕ منيو فنجان (ج.م)')+Object.entries(g).map(([k,v])=>`\n\n${k}\n${v.join('\n')}`).join('')+t('\n\nJust type your order, e.g. "2 spanish latte and a croissant, delivery".','\n\nاكتب طلبك، مثلًا: "٢ سبانش لاتيه وكرواسون، توصيل".')};
+  const next=()=>!c.ful?t('Pickup or delivery? 🚶🛵','استلام من المحل ولا توصيل؟ 🚶🛵'):c.ful==='delivery'&&!c.addr?t('Please send your delivery address 📍','ابعت عنوان التوصيل 📍'):t('Reply "confirm" to place your order ✅','اكتب "تأكيد" عشان نبدأ نحضّر طلبك ✅');
+  const hour=+new Intl.DateTimeFormat('en-GB',{hour:'numeric',hour12:false,timeZone:'Africa/Cairo'}).format(new Date())%24;
+  const isOpen=FORCE_OPEN||(hour>=OPEN&&hour<CLOSE);
+  const oid='F-'+stamp().slice(2,10).replace(/-/g,'')+'-'+Math.random().toString(36).slice(2,6).toUpperCase().padEnd(4,'X');
+  let action='reply',reply='',notes=[],cartRow=c.status==='open';
+  if(ai.ful)c.ful=ai.ful;
+  const wantsAddr=c.ful==='delivery'&&!c.addr&&cartRow&&['question','details'].includes(ai.intent)&&raw.trim().length>5&&!ai.ful&&!ai.notFound;
+  if(wantsAddr){c.addr=raw.trim().slice(0,200);ai.intent='details'}
+  const I=ai.intent;
+  if(I==='human'){action='human';reply=t('Sure, a team member will reply here shortly 🙏','أكيد، حد من الفريق هيرد عليك حالًا 🙏')}
+  else if(I==='greeting'||I==='menu')reply=(I==='greeting'?t('Welcome to Fenjan ☕\n\n','أهلًا بيك في فنجان ☕\n\n'):'')+menuText();
+  else if(I==='cancel'){action=cartRow?'clear':'reply';reply=t('Done, your cart is cleared. Send anything to start again.','تمام، مسحت السلة. ابعت أي حاجة ونبدأ من جديد.')}
+  else if(I==='order'||I==='remove'||I==='details'){
+    if(I==='remove')ai.items.forEach(it=>{c.items=c.items.filter(l=>l.id!==it.id)});
+    else for(const it of ai.items){const m=byId[it.id];
+      if(!m.on){notes.push(t(`${m.en} is not available today.`,`${m.ar} مش متاح النهارده.`));continue}
+      const q=Math.min(MAXQ,Math.max(1,it.qty)),ex=c.items.find(l=>l.id===it.id);
+      if(ex)ex.qty=Math.min(MAXQ,ex.qty+q);else c.items.push({id:m.id,en:m.en,ar:m.ar,price:m.price,qty:q})}
+    if(!c.items.length){action=cartRow?'clear':'reply';reply=notes.concat(menuText()).join('\n\n')}
+    else{action='cart';reply=(notes.length?notes.join('\n')+'\n\n':'')+t('🧾 Your order:\n','🧾 طلبك:\n')+cartText()+'\n\n'+next()}
+  }else if(I==='confirm'){
+    if(!c.items.length)reply=t('Your cart is empty. Tell me what you would like 😊\n\n','السلة فاضية. قولي تحب تطلب إيه 😊\n\n')+menuText();
+    else if(!c.ful||(c.ful==='delivery'&&!c.addr)){action='cart';reply=t('Almost there! ','قربنا! ')+next()}
+    else if(!isOpen){action='cart';reply=t(`We are closed now (open ${OPEN}:00 until midnight). Your cart is saved.`,`إحنا مقفولين دلوقتي (بنفتح ${OPEN} الصبح لحد نص الليل). سلتك محفوظة.`)}
+    else{action='confirm';reply=t(`✅ Order ${oid} confirmed!\n\n`,`✅ تم تأكيد طلبك ${oid}!\n\n`)+cartText()+'\n\n'+(c.ful==='delivery'?t(`🛵 Delivery to: ${c.addr}\nWe will message you when it is on the way.`,`🛵 التوصيل على: ${c.addr}\nهنبعتلك أول ما يخرج للتوصيل.`):t('We will message you when it is ready for pickup ☕','هنبعتلك أول ما يكون جاهز للاستلام ☕'))}
+  }else if(ai.notFound){reply=t("Sorry, that isn't on our menu.\n\n",'معلش، ده مش في المنيو.\n\n')+menuText()}
+  else reply=t('How can I help? Type "menu" to see what we have.','أقدر أساعدك إزاي؟ اكتب "منيو" عشان تشوف عندنا إيه.')+(c.items.length&&cartRow?'\n\n'+cartText()+'\n\n'+next():'');
+  return{action,reply:reply.slice(0,1900),oid,lang:ar?'ar':'en',total:sub()+fee(),itemsText:c.items.map(l=>`${l.qty} × ${l.en}`).join(', '),sub:sub(),fee:fee(),c,cid};
+}
+
+/* ---------- running a DM through the workflow ---------- */
+const COL={trig:'#1b7cf3',code:'#e8a93a',sheet:'#2bb5a8',ai:'#9b7bff',sw:'#2bb5a8',tg:'#2a9fd8',ok:'#5fd8a0',err:'#ff6b6b'};
+function logLine(node,detail,col){const ul=$('#log');ul.querySelector('.empty')?.remove();
+  const li=document.createElement('li');li.innerHTML=`<i style="background:${col}"></i><span><b style="color:${col}">${node}</b> <em>· ${detail}</em></span>`;ul.appendChild(li);ul.scrollTop=ul.scrollHeight}
+function bubble(ch,cls,text){S.chats[ch].push({cls,text});if(ch===S.ch)drawChat()}
+function drawChat(){const el=$('#chat');el.innerHTML='';S.chats[S.ch].forEach(m=>{const d=document.createElement('div');d.className='b '+m.cls;d.dir='auto';d.textContent=m.text;el.appendChild(d)});el.scrollTop=el.scrollHeight}
+
+async function handle(raw){
+  if(S.busy||!raw.trim())return;S.busy=true;$('#sendBtn').disabled=true;
+  const ch=S.ch;bubble(ch,'me',raw);$('#runst').textContent='running';$('#runst').className='badge';
+  const ai=readOrder(raw),d=decide(raw,ai,ch),c=d.c,cid=d.cid,now=stamp();
+  const steps=[
+   [`${ch} Trigger`,`new message from ${cid}`,COL.trig],['Read Message',`${ch} · "${raw.slice(0,28)}"`,COL.code],
+   ['Read Menu',`${MENU.length} items`,COL.sheet],['Find Cart',c.status==='open'?'open cart found':'no open cart',COL.sheet],
+   ['Build AI Prompt','menu + cart + message',COL.code],['AI Read Order',`Gemini 2.5 Flash · intent: ${ai.intent}`,COL.ai],
+   ['Decide Reply',d.action==='confirm'||d.action==='cart'?`total ${d.total} EGP`:`action ${d.action}`,COL.code],['Route Action',d.action,COL.sw]];
+  for(const s of steps){logLine(...s);await sleep(190)}
+  if(d.action==='confirm'){
+    logLine('Order Row',d.oid,COL.code);await sleep(170);
+    S.orders.push({order_id:d.oid,created_at:now,platform:ch,customer_id:cid,language:d.lang,items:d.itemsText,total_egp:d.total,fulfilment:c.ful,address:c.addr,status:'new'});
+    logLine('Save Order','Orders tab',COL.sheet);S.tab='Orders';drawSheet(true);await sleep(170);
+    logLine('Close Cart','status → ordered',COL.sheet);
+    const sent={id:d.oid,items:d.itemsText,total:d.total,ful:c.ful,addr:c.addr,ch};
+    c.items=[];c.ful='';c.addr='';c.status='closed';drawSheet();await sleep(170);
+    logLine('Kitchen Alert','Telegram',COL.tg);kitchenAlert(sent);await sleep(170);
+  }else if(d.action==='cart'){c.status='open';logLine('Save Cart','Carts tab',COL.sheet);S.tab='Carts';drawSheet(true);await sleep(170)}
+  else if(d.action==='clear'){c.items=[];c.ful='';c.addr='';c.status='closed';logLine('Empty Cart','status → closed',COL.sheet);drawSheet(true);await sleep(170)}
+  else if(d.action==='human'){logLine('Call a Human','Telegram',COL.tg);tgPush(`<b>Fenjan Bot</b><div>🙋 A customer needs a person on ${ch}:\n"${raw.replace(/</g,'&lt;')}"\n\nReply from the page inbox in Meta Business Suite.</div>`);await sleep(170)}
+  logLine('Send Reply',`Graph API → ${ch}`,COL.trig);bubble(ch,'bot',d.reply);await sleep(190);
+  logLine('Check Delivery','delivered',COL.ok);
+  $('#runst').textContent='succeeded';$('#runst').className='badge ok';S.busy=false;$('#sendBtn').disabled=false;$('#inp').focus();
+}
+
+/* ---------- kitchen (Telegram) ---------- */
+function tgPush(html){const el=$('#tg');el.querySelector('.empty')?.remove();const d=document.createElement('div');d.className='tg';d.innerHTML=html;el.appendChild(d);el.scrollTop=el.scrollHeight;return d}
+function kitchenAlert(o){
+  const d=tgPush(`<b>Fenjan Bot</b><div>🧾 New order ${o.id} · ${o.ch}\n${o.items}\n💰 ${o.total} EGP · ${o.ful}${o.addr?'\n📍 '+o.addr.replace(/</g,'&lt;'):''}</div><div class="btns"></div><div class="st"></div>`);
+  const opts=[['Preparing','preparing'],o.ful==='delivery'?['Out for delivery','out_for_delivery']:['Ready','ready'],['Cancel','cancelled']];
+  opts.forEach(([l,k])=>{const b=document.createElement('button');b.textContent=l;b.onclick=()=>kitchenUpdate(o,k,d);d.querySelector('.btns').appendChild(b)});
+}
+async function kitchenUpdate(o,status,card){
+  const row=S.orders.find(r=>r.order_id===o.id);if(!row||row.status==='cancelled')return;
+  const ar=row.language==='ar',t=(e,a)=>ar?a:e,id=o.id;
+  const M={preparing:t(`👩‍🍳 We are preparing your order ${id} now.`,`👩‍🍳 طلبك ${id} بيتحضّر دلوقتي.`),
+   ready:t(`☕ Your order ${id} is ready for pickup! See you at Fenjan.`,`☕ طلبك ${id} جاهز للاستلام!`),
+   out_for_delivery:t(`🛵 Your order ${id} is on the way to ${row.address}.`,`🛵 طلبك ${id} في الطريق ليك على ${row.address}.`),
+   cancelled:t(`😔 Sorry, we had to cancel order ${id}. Reply here and we will sort it out.`,`😔 اضطرينا نلغي الطلب ${id}. رد علينا هنا وهنحلها.`)};
+  logLine('Kitchen Update',`form · ${id} → ${status}`,COL.tg);await sleep(160);
+  row.status=status;S.tab='Orders';drawSheet(true);logLine('Update Order','Orders tab',COL.sheet);await sleep(160);
+  logLine('Message Customer',`Graph API → ${row.platform}`,COL.trig);bubble(row.platform,'bot',M[status]);
+  card.querySelector('.st').textContent='Status: '+status.replace(/_/g,' ')+' · customer messaged';
+  if(status==='cancelled')card.querySelectorAll('button').forEach(b=>b.disabled=true);
+  logLine('Done Page','customer notified',COL.ok);
+}
+
+/* ---------- sheet, daily special, errors ---------- */
+const COLS={Menu:['item_id','name_en','category','price_egp','available'],Carts:['customer_id','platform','items','fulfilment','address','total_egp','status'],
+ Orders:['order_id','created_at','platform','customer_id','language','items','total_egp','fulfilment','status'],
+ Specials:['date','text','posted','post_id'],Errors:['time','workflow','node','message']};
+function rows(tab){
+  if(tab==='Menu')return MENU.map(m=>({item_id:m.id,name_en:m.en,category:m.cat,price_egp:m.price,available:m.on?'yes':'no'}));
+  if(tab==='Carts')return Object.entries(S.carts).map(([id,c])=>({customer_id:id,platform:id.startsWith('ps')?'Messenger':'Instagram',items:c.items.map(l=>`${l.qty}×${l.en}`).join(', ')||'[]',fulfilment:c.ful,address:c.addr,total_egp:c.items.reduce((s,l)=>s+l.qty*l.price,0)+(c.ful==='delivery'?FEE:0),status:c.status}));
+  if(tab==='Orders')return S.orders;if(tab==='Specials')return S.specials;return S.errors}
+function drawSheet(flash){
+  $('#tabs').innerHTML=['Menu','Carts','Orders','Specials','Errors'].map(t=>`<button class="${t===S.tab?'on':''}" data-t="${t}">${t}${['Orders','Errors'].includes(t)&&rows(t).length?` (${rows(t).length})`:''}</button>`).join('');
+  const cols=COLS[S.tab],rs=rows(S.tab),esc=v=>String(v??'').replace(/</g,'&lt;').slice(0,60);
+  $('#sheet').innerHTML=`<table><tr>${cols.map(c=>`<th>${c}</th>`).join('')}</tr>${rs.length?rs.map((r,i)=>`<tr>${cols.map(c=>`<td${flash&&i===rs.length-1&&S.tab!=='Menu'?' class="new"':''}>${esc(r[c])}</td>`).join('')}</tr>`).join(''):`<tr><td colspan="${cols.length}" style="color:var(--mut)">No rows yet</td></tr>`}</table>`;
+  $('#tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{S.tab=b.dataset.t;drawSheet()});
+}
+$('#special').onclick=async()=>{
+  const today=day(0),r=S.specials.find(x=>x.date===today&&x.posted!=='yes');
+  logLine('Every Morning 9:00','schedule trigger',COL.trig);await sleep(160);
+  if(!r){logLine("Pick Today's Special",'nothing unposted · stops quietly',COL.code);return}
+  logLine("Pick Today's Special",today,COL.code);await sleep(160);logLine('Post to Facebook Page','Graph API · feed',COL.trig);
+  $('#fbEmpty')?.remove();const p=document.createElement('div');p.className='post';p.innerHTML=`<b>Fenjan Café</b><br>${r.text}<br><small>Just now · Public</small>`;$('#fb').insertBefore(p,$('#special'));
+  r.posted='yes';r.post_id='1029384_'+Math.floor(Math.random()*1e6);await sleep(160);
+  logLine('Mark Posted','Specials tab',COL.sheet);S.tab='Specials';drawSheet(true);
+};
+$('#errBtn').onclick=()=>{
+  const e={time:stamp(),workflow:'Fenjan 1 · DM Orders',node:'Send Reply',message:'(#10) Outside the 24-hour window'};
+  logLine('Error Trigger','Fenjan 1 failed',COL.err);S.errors.push(e);S.tab='Errors';drawSheet(true);logLine('Log Error','Errors tab',COL.sheet);
+  tgPush(`<b>Fenjan Bot</b><div>⚠️ Fenjan error in ${e.workflow} → ${e.node}\n${e.message}</div>`);logLine('Alert Team','Telegram',COL.tg);
+};
+
+/* ---------- UI wiring ---------- */
+const CHIPS=['menu','2 spanish latte and a croissant, delivery','عايز ٢ سبانش لاتيه وكرواسون، توصيل','شارع ٩ المعادي عمارة ١٢ الدور ٣','confirm','تأكيد','remove the croissant','do you have pizza?','my order came cold, I want to talk to someone','cancel'];
+$('#chips').innerHTML=CHIPS.map(c=>`<button type="button">${c}</button>`).join('');
+$('#chips').onclick=e=>{if(e.target.tagName==='BUTTON')handle(e.target.textContent)};
+$('#form').onsubmit=e=>{e.preventDefault();const v=$('#inp').value;$('#inp').value='';handle(v)};
+document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{
+  S.ch=b.dataset.ch;document.querySelectorAll('.seg button').forEach(x=>x.classList.toggle('on',x===b));
+  $('#phead').classList.toggle('ig',S.ch==='Instagram');$('#psub').textContent=S.ch+' · replies instantly';drawChat()});
+bubble('Messenger','bot','Hi! Welcome to Fenjan ☕ Type "menu" to start, in Arabic, English or Franco.');
+bubble('Instagram','bot','Hi! Welcome to Fenjan ☕ Type "menu" to start, in Arabic, English or Franco.');
+drawChat();drawSheet();
+</script>
+</body>
+</html>
